@@ -227,46 +227,48 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// ---- screenshot staging: ?shot=play|title|ledger|late freezes a real hunt
+// ---- screenshot staging: ?shot=play|late|harbour|storm freezes a real hunt
+// mid-case — markers down, several forgeries still unfound, counter up. Every
+// dossier frame is gameplay; no title card wastes a judge's glance.
+function freezeHunt(caseIndex, foundCount, crowns, secondsLeft, opts = {}) {
+  startCase(caseIndex, false);
+  state.crowns = crowns;
+  state.results = Array(caseIndex).fill('won');
+  const now = performance.now();
+  state.diffs.slice(0, foundCount).forEach((d, i) => { d.found = true; d.foundAt = now - 900 + i * 70; });
+  const remain = state.diffs.filter((d) => !d.found);
+  remain.slice(0, opts.repainted ?? 2).forEach((d) => { d.repainted = true; });
+  state.secondsLeft = secondsLeft;
+  state.touchUps = opts.touchUps ?? foundCount;
+  state.suspicion = opts.suspicion ?? 1;
+  state.cleanStreak = opts.streak ?? 4; state.streakMult = opts.mult ?? 2;
+  state.hintCost = opts.hintCost ?? 70;
+  if (opts.hint && remain.length > 2) {
+    const t = remain[2];
+    state.hint = { x: t.x, y: t.y, r: t.r, until: now + 650 };
+  }
+  if (opts.magnifier && remain.length > 1) {
+    state.mouse = { x: 470, y: 400, forgery: true };
+  }
+  ledgerLine(opts.ledger1 || 'Circled: <b>a forgery, entered in red</b> — +160 crowns.');
+  ledgerLine(`Marta burns a page: <b>−4s</b>, one forgery repainted smaller (×2, wet paint glints), hint now ${state.hintCost}.`, true);
+  setTaunt(opts.taunt || TAUNTS.find[1]);
+  renderHud(state);
+}
 function stageShot(kind) {
   if (kind === 'title') { startCase(0, false); showTitle(); return; }
-  if (kind === 'ledger') {
-    startCase(2, false);
-    state.crowns = 2840; state.caseCrowns = 760;
-    for (const d of state.diffs) { d.found = true; d.foundAt = performance.now() - 1000; }
-    state.secondsLeft = 47; state.touchUps = 5; state.suspicion = 1;
-    state.results = ['won', 'won'];
-    endCase(true);
-    return;
-  }
-  if (kind === 'late') {
-    startCase(10, false);
-    state.crowns = 7415; state.results = Array(10).fill('won');
-    const now = performance.now();
-    state.diffs.slice(0, 7).forEach((d, i) => { d.found = true; d.foundAt = now - 900 + i * 60; });
-    state.diffs[8].repainted = true; state.diffs[9].repainted = true;
-    state.secondsLeft = 38; state.touchUps = 6; state.suspicion = 2;
-    state.cleanStreak = 4; state.streakMult = 2; state.hintCost = 115;
-    state.hint = { x: state.diffs[7].x, y: state.diffs[7].y, r: state.diffs[7].r, until: now + 20000 };
-    ledgerLine('Circled: <b>the telescope swung to another sky</b> — +200 crowns (repainted, ×2).');
-    ledgerLine('Marta burns a page: <b>−4s</b>, one forgery repainted smaller (×2), hint now 115.', true);
-    setTaunt(TAUNTS.lowTime);
-    state.phase = 'paused'; hideOverlay(); state.phase = 'play';
-    renderHud(state);
-    return;
-  }
-  // play: mid-hunt on the market, markers down, several still unfound
-  startCase(1, false);
-  state.crowns = 1240; state.results = ['won'];
-  const now = performance.now();
-  state.diffs.slice(0, 3).forEach((d, i) => { d.found = true; d.foundAt = now - 800 + i * 90; });
-  state.diffs[4].repainted = true;
-  state.secondsLeft = 96; state.touchUps = 3; state.suspicion = 1;
-  state.cleanStreak = 3; state.streakMult = 2; state.hintCost = 70;
-  ledgerLine('Circled: <b>tower clock set to another hour</b> — +160 crowns.');
-  ledgerLine('Marta burns a page: <b>−4s</b>, one forgery repainted smaller (×2), hint now 70.', true);
-  setTaunt(TAUNTS.find[1]);
-  renderHud(state);
+  if (kind === 'late') return freezeHunt(10, 7, 7415, 38,
+    { hint: true, hintCost: 115, touchUps: 6, suspicion: 2, taunt: TAUNTS.lowTime,
+      ledger1: 'Circled: <b>the telescope swung to another sky</b> — +200 crowns (repainted, ×2).' });
+  if (kind === 'harbour') return freezeHunt(5, 4, 3980, 74,
+    { hintCost: 85, ledger1: 'Circled: <b>the lighthouse stripes, repainted teal</b> — +180 crowns.' });
+  if (kind === 'storm') return freezeHunt(11, 6, 8920, 41,
+    { hint: true, hintCost: 130, touchUps: 7, suspicion: 2, taunt: TAUNTS.lowTime,
+      ledger1: 'Circled: <b>the beam swung to the wrong sea</b> — +240 crowns (repainted, ×2).' });
+  // play (cover): market day, five circled, five still hiding, glass up
+  return freezeHunt(7, 5, 5240, 68,
+    { magnifier: true, hintCost: 95, touchUps: 5,
+      ledger1: 'Circled: <b>tower clock set to another hour</b> — +160 crowns.' });
 }
 
 const shot = params.get('shot');
