@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Forger's Ledger — prove Marta Vane's 12 forged paintings of Port Sable</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div id="brand">
+      <div id="brand-seal">FL</div>
+      <div>
+        <h1>THE FORGER'S LEDGER</h1>
+        <p id="tagline">Prove Marta Vane's 12 forged paintings of Port Sable — every difference you circle burns 4 seconds off the claim clock, and she repaints one remaining forgery smaller, worth double crowns.</p>
+      </div>
+    </div>
+    <div id="claim-box">
+      <div class="claim-label">CLAIM No. 4417 · PORT SABLE MUTUAL</div>
+      <div id="claim-value">0 crowns</div>
+      <div id="claim-sub">adjuster: you · forger: Marta Vane · inspector: Ines Halden</div>
+    </div>
+  </header>
+
+  <section id="hud">
+    <div class="hud-cell" id="hud-case"><span class="hud-k">CASE</span><span class="hud-v" id="v-case">1 / 12</span><span class="hud-s" id="v-scene">Harbour at Dawn</span></div>
+    <div class="hud-cell alarm" id="hud-remain"><span class="hud-k">FORGERIES REMAIN</span><span class="hud-v big" id="v-remain">7</span><span class="hud-s" id="v-found">0 circled</span></div>
+    <div class="hud-cell" id="hud-clock"><span class="hud-k">CLAIM CLOCK</span><span class="hud-v" id="v-clock">2:30</span><span class="hud-s" id="v-burn">each find burns −4s</span></div>
+    <div class="hud-cell"><span class="hud-k">STREAK</span><span class="hud-v" id="v-streak">×1</span><span class="hud-s" id="v-streak-sub">clean circles raise value</span></div>
+    <div class="hud-cell"><span class="hud-k">SUSPICION</span><span class="hud-v" id="v-suspicion">0 / 5</span><span class="hud-s">wrong circles −25 crowns, −5s</span></div>
+    <div class="hud-cell"><span class="hud-k">MARTA'S HEAT</span><span class="hud-v" id="v-heat">0 touch-ups</span><span class="hud-s" id="v-heat-sub">repainted forgeries pay ×2</span></div>
+    <div class="hud-cell buttons">
+      <button id="btn-hint" type="button">Hint · 25 crowns <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">Restart case <kbd>R</kbd></button>
+    </div>
+  </section>
+  <div id="clockbar-wrap"><div id="clockbar"></div><div id="clockbar-label">claim clock — Marta burns a ledger page at every find</div></div>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="plate">PLATE A · THE ORIGINAL</span><span class="plate-sub" id="plate-a-sub">filed by Ines Halden, 1911</span></figcaption>
+      <div class="canvas-holder"><canvas id="panel-a" width="1000" height="640"></canvas></div>
+    </figure>
+    <div id="spine">
+      <div id="spine-remain">7<br><small>remain</small></div>
+      <div id="spine-vs">vs</div>
+      <div id="spine-found">0 circled</div>
+    </div>
+    <figure class="panel-wrap">
+      <figcaption><span class="plate forged">PLATE B · MARTA'S FORGERY</span><span class="plate-sub">seized from the Vane studio</span></figcaption>
+      <div class="canvas-holder"><canvas id="panel-b" width="1000" height="640"></canvas></div>
+    </figure>
+    <div id="overlay" class="hidden"></div>
+  </main>
+
+  <section id="ledger-strip">
+    <div id="queue-box">
+      <div class="strip-title">CASE QUEUE · 12 PAINTINGS</div>
+      <div id="queue"></div>
+    </div>
+    <div id="ledger-box">
+      <div class="strip-title">LEDGER · EVERY CIRCLE IS ENTERED</div>
+      <ol id="ledger"></ol>
+    </div>
+    <div id="taunt-box">
+      <div class="strip-title">MARTA VANE, FROM THE DOCK</div>
+      <p id="taunt">“Circle carefully, adjuster. Every proof you find, I burn a page.”</p>
+      <p id="controls">Click either plate to circle a difference · move for the magnifier · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>Enter</kbd> next case</p>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
