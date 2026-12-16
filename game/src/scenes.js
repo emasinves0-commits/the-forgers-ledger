@@ -594,6 +594,40 @@ export const PAINTERS = {
   storm: paintStorm,
 };
 
+// paintedFinish — the varnish pass every plate gets, original and forgery
+// alike: visible brush strokes, a warm light fall, foreground grass silhouettes
+// and a gilt inner frame, so each scene reads as a studied painting rather
+// than flat shapes. Deterministic and identical on both plates: it can never
+// create or hide a forgery.
+function paintedFinish(c, sceneId) {
+  const seed = { harbour: 101, market: 202, observatory: 303, station: 404, bakery: 505, storm: 606 }[sceneId] || 707;
+  const r = seeded(seed);
+  c.save();
+  c.globalAlpha = 0.05; c.lineCap = 'round';
+  for (let i = 0; i < 260; i++) {
+    const x = r() * SCENE_W, y = r() * SCENE_H, len = 26 + r() * 70;
+    c.strokeStyle = r() > 0.5 ? '#fff6dd' : '#2e1f10'; c.lineWidth = 3 + r() * 6;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + len, y + (r() - 0.5) * 10); c.stroke();
+  }
+  c.globalAlpha = 1;
+  const light = c.createLinearGradient(0, 0, SCENE_W, SCENE_H);
+  light.addColorStop(0, 'rgba(255,226,160,0.14)'); light.addColorStop(0.55, 'rgba(255,226,160,0)');
+  light.addColorStop(1, 'rgba(24,16,40,0.16)');
+  rect(c, 0, 0, SCENE_W, SCENE_H, light);
+  // foreground silhouettes along the bottom edge, same tufts on both plates
+  c.fillStyle = 'rgba(26,34,22,0.55)';
+  for (let x = 6; x < SCENE_W; x += 14) {
+    const h = 14 + r() * 30;
+    tri(c, x, SCENE_H, x + 7, SCENE_H - h, x + 14, SCENE_H, 'rgba(26,34,22,0.55)');
+  }
+  c.strokeStyle = 'rgba(200,146,46,0.85)'; c.lineWidth = 3;
+  c.strokeRect(10, 10, SCENE_W - 20, SCENE_H - 20);
+  c.strokeStyle = 'rgba(58,40,22,0.9)'; c.lineWidth = 2;
+  c.strokeRect(16, 16, SCENE_W - 32, SCENE_H - 32);
+  c.restore();
+}
+
 export function drawPlate(ctx, sceneId, activeDiffs) {
   PAINTERS[sceneId](ctx, activeDiffs);
+  paintedFinish(ctx, sceneId);
 }
