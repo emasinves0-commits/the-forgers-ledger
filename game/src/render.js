@@ -19,6 +19,15 @@ function renderOne(state, ctx, isForgery, now) {
     ring(ctx, state.hint.x, state.hint.y, r, 'rgba(200,146,46,0.95)', 7);
     ring(ctx, state.hint.x, state.hint.y, r * 0.72, 'rgba(200,146,46,0.5)', 4);
   }
+  // Marta's repainted forgeries are still wet: a faint gold sheen pulses on
+  // the smaller circle she repainted, so the double-value hunt is fair —
+  // you can see where her brush has been, if you study the plate.
+  for (const d of state.diffs) {
+    if (d.found || !d.repainted) continue;
+    const pulse = 0.35 + 0.3 * Math.sin(now / 420 + d.x);
+    ring(ctx, d.x, d.y, Math.max(12, d.r * 0.62), `rgba(255,205,90,${pulse})`, 4);
+    ring(ctx, d.x, d.y, Math.max(8, d.r * 0.42), `rgba(255,240,200,${pulse * 0.7})`, 2);
+  }
   // proven forgeries: a red pencil circle, stamped in with a pop
   for (const d of state.diffs) {
     if (!d.found) continue;
@@ -27,6 +36,16 @@ function renderOne(state, ctx, isForgery, now) {
     ring(ctx, d.x, d.y, r, '#c22e20', 8);
     ring(ctx, d.x, d.y, r - 7, 'rgba(194,46,32,0.55)', 3);
     stampTick(ctx, d.x + r * 0.72, d.y - r * 0.72);
+    if (age < 1) { // ink burst: eight pencil sparks fly off the stamp
+      ctx.strokeStyle = `rgba(194,46,32,${0.85 * (1 - age)})`; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4 + 0.4, r1 = r + 6 + age * 34, r2 = r1 + 14 * (1 - age);
+        ctx.beginPath();
+        ctx.moveTo(d.x + Math.cos(a) * r1, d.y + Math.sin(a) * r1);
+        ctx.lineTo(d.x + Math.cos(a) * r2, d.y + Math.sin(a) * r2);
+        ctx.stroke();
+      }
+    }
   }
   // wrong circles fade as a grey cross
   for (const w of state.wrongMarks) {
