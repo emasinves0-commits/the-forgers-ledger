@@ -24,9 +24,11 @@ how the case gets harder; that tension is the whole game.
   value up to ×4, hints cost crowns and the price rises every time Marta
   touches up, wrong circles raise suspicion (5 lapses the claim) and cost
   25 crowns and 5 seconds.
-- Magnifying glass on hover, pencil-circle markers with a stamp, floating
-  crown values, a claim-clock bar, Marta taunting from the dock, and every
-  circle entered in the ledger. All sound is synthesized; no assets, no
+- Magnifying glass on hover, pencil-circle markers with a stamp and ink burst,
+  floating crown values, a claim-clock bar, Marta taunting from the dock, and
+  every circle entered in the ledger. Repainted forgeries glint with wet paint
+  — smaller and worth double, but fair to hunt. Every plate gets a varnish
+  pass: brush strokes, light fall, gilt inner frame. All sound is synthesized; no assets, no
   network, no build step.
 
 ## Play
